@@ -14,7 +14,7 @@ https://schoolofcities.github.io/toronto-boundary-history/
 
 This project stemmed out of a few unrelated asks for a consistent file of all of Toronto’s annexations and amalgamations, as well as my own liking of historical annexation maps:
 
-- The City Surveyor’s [annexation map of Jan. 1, 1967](https://www.toronto.ca/ext/archives/s0727/s0727_it0122.jpg) (City of Toronto Archives, Series 727, Item 122), which numbers and dates each annexation. This page’s colours, lettering, City Hall drawing, and north arrow are taken from that map.
+- The City of Toronto’s [annexation map of Jan. 1, 1967](https://www.toronto.ca/ext/archives/s0727/s0727_it0122.jpg) (City of Toronto Archives, Series 727, Item 122), which numbers and dates each annexation. This page’s colours, lettering, City Hall drawing, and north arrow are taken from that map.
 - The Civic Transportation Committee’s [annexation map of 1915](https://upload.wikimedia.org/wikipedia/commons/1/1c/TorontoAnnexationHistory.jpg) (Plate 1 in Volume II of R. C. Harris, F. A. Gaby, and E. L. Cousins, [*Report to the Civic Transportation Committee on Radial Railway Entrances and Rapid Transit for the City of Toronto*](https://maps.library.utoronto.ca/datapub/digital/HE_4509_T62_A4_V2/index.html), University of Toronto Map & Data Library), which numbers and dates the original city and its annexations up to 1914 in a similar way.
 
 ### Data sources
@@ -41,9 +41,9 @@ Our total of 636.5 km² is slightly larger than the City’s official figure of 
 
 ### Dates and history
 
-Names and dates for the annexations follow the [1967 map](https://www.toronto.ca/ext/archives/s0727/s0727_it0122.jpg). In a few places it differs from the Wikipedia article [Amalgamation of Toronto](https://en.wikipedia.org/wiki/Amalgamation_of_Toronto): the map dates Rosedale to 1887 and North Rosedale to 1906, the reverse of Wikipedia, and gives a few dates a day or a week apart. We treat the City Surveyor’s map as authoritative for the names and dates of annexations.
+Names and dates for the annexations follow the [1967 map](https://www.toronto.ca/ext/archives/s0727/s0727_it0122.jpg). In a few places this map differs from the Wikipedia article [Amalgamation of Toronto](https://en.wikipedia.org/wiki/Amalgamation_of_Toronto) (the map dates Rosedale to 1887 and North Rosedale to 1906, the reverse of Wikipedia, and gives a few dates a day or a week apart). We treat the 1967 map as correct for the names and dates of annexations.
 
-In 1929 the city gave a tiny parcel, annexed in 1888, to Forest Hill. It returned with Forest Hill in 1967, and we show it as part of that annexation.
+Note that in 1929 the city gave a tiny parcel, annexed in 1888, to Forest Hill. It returned with Forest Hill in 1967. This detail isn’t shown on the map directly, but is part of the Forest Hill annexation area.
 
 ### How this site was built
 
