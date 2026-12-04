@@ -49,4 +49,4 @@ Note that in 1929 the city gave a tiny parcel, annexed in 1888, to Forest Hill. 
 
 This site is built with open source libraries, including [Svelte](https://svelte.dev/), [D3](https://d3js.org/), and [MapLibre](https://maplibre.org/).
 
-AI was used to assist in generating code for web development, as well as to parse data and imagery from historical maps.
+AI was used to assist in generating code for web development, as well as to parse data and imagery from historical maps. All outputs were double checked.

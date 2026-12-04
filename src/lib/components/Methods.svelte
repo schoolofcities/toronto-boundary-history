@@ -66,7 +66,7 @@
 
 		<h3>How this site was built</h3>
 		<p>This site is built with open source libraries, including <a target="_blank" rel="noopener" href="https://svelte.dev/">Svelte</a>, <a target="_blank" rel="noopener" href="https://d3js.org/">D3</a>, and <a target="_blank" rel="noopener" href="https://maplibre.org/">MapLibre</a>.</p>
-		<p>AI was used to assist in generating code for web development, as well as to parse data and imagery from historical maps.</p>
+		<p>AI was used to assist in generating code for web development, as well as to parse data and imagery from historical maps. All outputs were double checked.</p>
 
 		<nav class="ends" aria-label="Links">
 			{#each ENDS as end}
