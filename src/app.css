@@ -1,0 +1,246 @@
+/* Look after the City Surveyor's annexation map of January 1, 1967 (City of Toronto Archives, Series 727, Item 122):
+   manila paper, black ink, red annexation numbers and coloured-pencil bands along the boundaries.
+   Lettering: Oswald (Google Fonts, OFL), close to the map's condensed, letterspaced title. Text: Source Serif. */
+@font-face { font-family: Oswald; src: url("$lib/assets/fonts/oswald/Oswald-VariableFont_wght.ttf"); font-weight: 200 700; }
+@font-face { font-family: SourceSerif; src: url("$lib/assets/fonts/SourceSerifPro-Regular.otf"); }
+@font-face { font-family: SourceSerifItalic; src: url("$lib/assets/fonts/SourceSerifPro-It.otf"); }
+@font-face { font-family: SourceSerifBold; src: url("$lib/assets/fonts/SourceSerifPro-Bold.otf"); }
+
+:root {
+  --paper: #FEEEC9;        /* the manila paper of the 1967 map, a shade lighter */
+  --paper-card: #FCF5DF;   /* the white-ish inset card the map's legend sits on */
+  --ink: #3B3328;          /* printed black, gone brown */
+  --ink-soft: rgba(59, 51, 40, .62);
+  --red: #D7303F;          /* annexation numbers and boundaries */
+  --blue-pencil: #7FA8CF;
+  --green-pencil: #5BAF8A;
+
+  --lake: #E6DBB9;         /* blue pencil lightly washed over the paper */
+  --city: #F8D783;         /* the city before this year: the yellow of the interactive map */
+  --new: rgba(215, 48, 63, .24);
+  --metro: rgba(91, 175, 138, .32);
+  --merge: rgba(76, 145, 110, .66);     /* members merged away: the Metro green, a few shades deeper */
+  --amalg: rgba(127, 168, 207, .55);   /* 1998: the whole amalgamated city in the map's blue pencil */
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+p { font-family: SourceSerif; font-size: 18px; line-height: 30px; margin: 0 0 16px; color: #2E2820;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+b, strong { font-family: SourceSerifBold; font-weight: normal; }
+em, i { font-family: SourceSerifItalic; font-style: normal; }
+a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 2px; }
+a:hover { color: var(--red); }
+
+/* ---------- three columns: timeline rail, story, map ---------- */
+.scrolly { display: grid; grid-template-columns: 96px minmax(calc(360px * var(--ts, 1)), calc(500px * var(--ts, 1))) 1fr; }
+/* narrower desktops: the story, the map's legend and scale bar, and the timeline's years shrink by --ts (see scale.js) */
+.story, .legend, .mapdeco { zoom: var(--ts, 1); }
+.rail { grid-column: 1; grid-row: 1; position: sticky; top: 0; height: 100vh; align-self: start; }
+.rail svg { width: 100%; height: 100%; display: block; }
+.story { grid-column: 2; grid-row: 1; padding: 0 40px 0 12px; }
+.mapcol { grid-column: 3; grid-row: 1; position: sticky; top: 0; height: 100vh; align-self: start; overflow: hidden;
+  border-left: 1px solid rgba(59, 51, 40, .35); }
+
+/* rail */
+.rail .axis, .mrail .axis { stroke: var(--ink-soft); stroke-width: 1; }
+.rail .done, .mrail .done { stroke: var(--ink); stroke-width: 3; }
+.rail .tick, .mrail .tick { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; cursor: pointer; }
+/* the two end symbols: home (title screen) above the years, a small table (about this project) below them */
+.rail .icon, .mrail .icon { cursor: pointer; }
+.rail .icon path, .mrail .icon path { fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rail .icon .hit, .mrail .icon .hit { fill: transparent; stroke: none; }
+.rail .icon:hover path, .mrail .icon:hover path, .rail .icon.now path, .mrail .icon.now path { stroke: var(--red); }
+.rail .tick.past, .mrail .tick.past { fill: var(--ink); }
+.rail .tick.now, .mrail .tick.now { fill: var(--red); stroke: var(--red); }
+.rail .tick:hover, .mrail .tick:hover { fill: var(--red); stroke: var(--red); }
+.rail .yl { font-family: Oswald; font-size: calc(12px * var(--ts, 1)); letter-spacing: .06em; fill: #000; cursor: pointer; }
+.rail .yl:hover { fill: var(--red); }
+.rail .yl.now { font-size: calc(15px * var(--ts, 1)); font-weight: 600; fill: var(--red); }
+
+/* intro */
+/* heights set against the window are divided by --ts, which the story's zoom multiplies back */
+.intro { position: relative; min-height: calc(100vh / var(--ts, 1)); display: flex; flex-direction: column; justify-content: center; padding: calc(12vh / var(--ts, 1) + 20px) 0 40px; }
+.intro h1 { font-family: Oswald; font-weight: 600; font-size: 48px; line-height: 1.12; text-transform: uppercase;
+  letter-spacing: .1em; margin: 0 0 22px; color: var(--ink); max-width: 7.3em; }   /* narrow block: HOW TORONTO / EXPANDED, / YEAR BY YEAR */
+.intro .dek { font-family: SourceSerifItalic; font-size: 20.3px; line-height: 30px; text-wrap: pretty; }
+.arrow { margin-top: 18px; width: 40.8px; height: 40.8px; color: var(--red); animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(9px); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .arrow { animation: none; } }
+
+/* year steps */
+.step { padding: 20vh 0; opacity: .28; transition: opacity .35s; }
+.step.active { opacity: 1; }
+.step:last-of-type { padding-bottom: 40vh; }
+/* a name with a photo behind it: the card opens under the line the name is on, at the left of the paragraph */
+.step p:has(.pop) { position: relative; }
+.pop { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; cursor: pointer; }
+.pop .card { position: absolute; left: 0; z-index: 5; display: none; width: 220px; margin-top: 6px; padding: 8px;
+  background: var(--paper-card); border: 1px solid var(--ink); box-shadow: 0 6px 18px rgba(59, 51, 40, .25); }
+.pop:hover .card, .pop:focus .card { display: block; }
+.pop.wide .card { width: 100%; max-width: 460px; background: #fff; }
+.pop .card img { display: block; width: 100%; height: auto; }
+.pop .card .cap { display: block; margin-top: 6px; font-family: Oswald; font-size: 12px; line-height: 17px; letter-spacing: .06em; color: var(--ink); }
+.year { font-family: Oswald; font-weight: 600; font-size: 104px; line-height: .9; letter-spacing: .02em; color: var(--ink); margin: 0 0 18px; }
+.year.range { font-size: 72px; } /* a step covering a run of years */
+
+/* the ledger: what joined, laid out like the list on the 1967 map */
+.ledger { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-family: Oswald; font-size: 15px; line-height: 20px;
+  font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.ledger th { font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft);
+  text-align: left; padding: 7px 0 5px; border-bottom: 1px solid var(--ink); }
+.ledger td { padding: 6px 0; border-bottom: 1px solid rgba(59, 51, 40, .22); vertical-align: top; }
+.ledger tr:last-child td { border-bottom: 0; }
+.ledger tr.red td { color: var(--red); }
+.ledger tr.red td.km { font-weight: 700; }
+.ledger .no { width: 34px; }
+.ledger .no span { display: inline-block; width: 22px; height: 22px; line-height: 20px; text-align: center; border: 1.3px solid var(--red);
+  border-radius: 50%; color: var(--red); font-size: 12px; font-weight: 500; }
+.ledger .no span.merged { background: #3F7A5C; border-color: transparent; color: #fff; }
+.ledger .nm { font-weight: 500; letter-spacing: .02em; padding-right: 10px; }
+.ledger .dt { color: var(--ink-soft); white-space: nowrap; padding-right: 10px; letter-spacing: .04em; }
+.ledger tr.gone td { color: #2F5E46; } /* merged members, in a dark green */
+.ledger .km { text-align: right; white-space: nowrap; }
+.ledger .r { text-align: right; }
+/* rows tinted in the colour their area has on the map: tan for the city, green for the other members */
+.ledger tr.city { background: rgba(243,196,67,.2); }
+.ledger tr.metro { background: rgba(76, 150, 112, .12); }
+.ledger.plain tr > :first-child { padding-left: 8px; }
+.ledger.plain tr > :last-child { padding-right: 8px; }
+.ledger tr.total td { border-bottom: 1px solid var(--ink); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding-top: 7px; padding-bottom: 7px; }
+.ledger tfoot td { border-top: 1px solid var(--ink); border-bottom: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 0; }
+
+/* ---------- map ---------- */
+#map, #labels { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#map path { vector-effect: non-scaling-stroke; }
+#labels { pointer-events: none; transition: opacity .3s; }
+#labels.out { opacity: 0; transition: opacity .12s; }
+.legend { position: absolute; left: 30px; bottom: 26px; display: flex; flex-direction: column; gap: 7px; font-family: Oswald;
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
+.legend .h { letter-spacing: .5em; color: var(--ink-soft); margin-bottom: 2px; }
+.legend span { display: inline-flex; align-items: center; gap: 10px; }
+.legend i { width: 26px; height: 13px; display: inline-block; border: 1px solid var(--ink-soft); }
+.legend i.limit { height: 0; border: 0; border-top: 1.6px solid var(--ink); -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px, #000 12px 14px, transparent 14px 17px); }
+.legend i.pencil { height: 6px; border: 0; background: var(--green-pencil); opacity: .85; border-radius: 3px; }
+
+/* north arrow (traced from the 1967 map, turned to true north) and a scale bar in the map's style, bottom right */
+.mapdeco { position: absolute; right: 30px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; }
+.north { height: 187px; width: auto; transform-origin: 49% 41%; }   /* turns about the circled N; above the scale bar */
+#scalebar text { font-family: Oswald; font-size: 11px; letter-spacing: .08em; fill: var(--ink); }
+#scalebar .seg { stroke: var(--ink); stroke-width: 1; }
+.lab { font-family: Oswald; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; fill: var(--ink-soft);
+  paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.lab.member { font-size: 13px; letter-spacing: .16em; fill: var(--ink); }
+.lab.new { font-size: 13px; font-weight: 600; letter-spacing: .08em; fill: var(--red); stroke-width: 3.5px; }
+.lab.today { font-size: 16px; font-weight: 600; letter-spacing: .18em; fill: #2E5A84; stroke: none; }   /* the title screen's blue city */
+.lab.tsub { font-size: 11px; letter-spacing: .14em; fill: #2E5A84; stroke: none; }
+.lab.dt { font-size: 11px; font-weight: 400; letter-spacing: .1em; fill: var(--red); }
+.lab.edge { font-size: 12px; font-weight: 500; letter-spacing: .14em; fill: var(--ink); }
+.lab.lakename { font-weight: 500; fill: var(--ink); fill-opacity: .39; stroke: none; }
+.numc { fill: var(--paper); stroke: var(--red); stroke-width: 1.4; }
+.numt { font-family: Oswald; font-size: 11.5px; font-weight: 500; fill: var(--red); }
+/* merged members: the same numbered circle, filled with the green of their area */
+.numc.merged { fill: #3F7A5C; stroke: var(--paper); }
+.numt.merged { fill: #fff; }
+.lab.new.merged { fill: var(--ink); }
+.leader { stroke: var(--ink-soft); stroke-width: 1; }      /* each leader line takes the colour of its name */
+.leader.new { stroke: var(--red); }
+.leader.member, .leader.merged { stroke: var(--ink); }
+.leader.today { stroke: #2E5A84; }
+
+/* ---------- data and methods: set apart on the inset card colour, under a double rule like the map's frame ---------- */
+.methods { background: var(--paper-card); border-top: 6px double var(--ink); position: relative; z-index: 3; }
+.methods .in { max-width: 720px; margin: 0 auto; padding: 56px 20px 40px; }
+.methods .ends { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 48px 0 0; padding-top: 32px; border-top: 1px solid var(--ink); } /* the text column's width */
+.methods .ends button { display: flex; align-items: center; gap: 10px; padding: 10px 18px; background: none; border: 1px solid var(--ink); cursor: pointer;
+  font-family: Oswald; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.methods .ends button:hover { color: var(--red); border-color: var(--red); }
+.methods .ends svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.methods footer { border-top: 1px solid #000; padding: 28px 20px 40px; } /* its rule runs the width of the page */
+.methods footer a { display: block; width: 207px; margin: 0 auto; }
+.methods footer img { display: block; width: 100%; height: auto; }
+.methods h2 { font-family: Oswald; font-weight: 600; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); color: var(--ink); }
+.methods h3 { font-family: Oswald; font-weight: 500; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; margin: 30px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); color: var(--ink); }
+.methods p, .methods li { font-size: 16px; line-height: 26px; }
+.methods li { font-family: SourceSerif; color: #2E2820; margin-bottom: 7px; }
+.methods ul, .methods ol { padding-left: 20px; margin: 0 0 16px; }
+.intro .logo { position: absolute; left: 0; top: calc((12vh - 30px) / var(--ts, 1) - 21px); width: 207px; } /* level with the house on the timeline */
+.intro .byline { font-family: Oswald; font-weight: 300; font-size: 14px; line-height: 24px; letter-spacing: .08em; margin: 0; }
+@media (min-width: 901px) { .intro h1 { margin-bottom: 40px; } .intro .byline { margin-top: 20px; } } /* more air on larger screens */
+/* on screens tall enough, the top of the title lines up with Steeles on the map beside it (--steeles is set by mapController.js),
+   but never so low that the rest runs into the link at the foot */
+@media (min-width: 901px) and (min-height: 700px) {
+  .intro { justify-content: flex-start; padding-top: max(calc(12vh / var(--ts, 1) + 20px), min(calc(var(--steeles, 32vh) / var(--ts, 1) - 7px), calc(86vh / var(--ts, 1) - 440px))); }
+}
+.intro .logo img { display: block; width: 100%; height: auto; }
+.methods .downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0 8px; }
+.methods .download { display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+  border: 1px solid var(--ink); font-family: Oswald; font-size: 15px; letter-spacing: .08em; color: var(--ink); text-decoration: none; }
+.methods .download:hover { color: var(--red); border-color: var(--red); }
+.methods .download svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- the interactive map, after the story: framed like the printed sheet ---------- */
+.explore { border-top: 6px double var(--ink); background: var(--paper); position: relative; z-index: 3; }
+.explore .in { max-width: 1240px; margin: 0 auto; padding: 73px 20px 81px; }
+.explore h2 { font-family: Oswald; font-weight: 600; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+.explore .frame { position: relative; border: 1px solid var(--ink); outline: 4px solid var(--paper); box-shadow: 0 0 0 5px var(--ink); margin: 5px; }
+.explore .map { aspect-ratio: 1.85; min-height: 320px; max-height: 88vh; width: 100%; } /* the shape of the city on the turned map */
+.explore .frame:fullscreen, .explore .frame.maplibregl-pseudo-fullscreen { margin: 0; border: 0; outline: 0; box-shadow: none; background: var(--paper); }
+.explore .frame:fullscreen .map, .explore .frame.maplibregl-pseudo-fullscreen .map { aspect-ratio: auto; height: 100%; max-height: none; }
+.explore:has(.maplibregl-pseudo-fullscreen) { z-index: 100; }
+.explore .card { position: absolute; left: 12px; top: 12px; z-index: 2; max-width: min(300px, calc(100% - 70px)); padding: 12px 36px 12px 14px;
+  background: var(--paper-card); border: 1px solid var(--ink); box-shadow: 0 6px 18px rgba(59, 51, 40, .25); }
+.explore .card p { font-family: Oswald; font-size: 14px; line-height: 20px; letter-spacing: .04em; margin: 0; color: var(--ink); }
+.explore .card .name { font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; color: var(--red); }
+.explore .card .no { display: inline-block; min-width: 24px; height: 24px; margin-right: 8px; border: 1.3px solid var(--red); border-radius: 50%; text-align: center; line-height: 21px; font-size: 12px; }
+.explore .card button { position: absolute; right: 4px; top: 4px; width: 28px; height: 28px; border: 0; background: none; font-size: 20px; color: var(--ink); cursor: pointer; }
+.explore .maplibregl-ctrl-group, .explore .maplibregl-ctrl-scale, .explore .maplibregl-ctrl-attrib { background: var(--paper-card); border-color: var(--ink); color: var(--ink); font-family: Oswald; }
+.explore .maplibregl-ctrl-group { border: 1px solid var(--ink); box-shadow: none; }
+/* the sources sit under the frame; full screen has no room under it, so there they go back on the map */
+.explore .sources { font-family: Oswald; font-size: 13px; line-height: 20px; letter-spacing: .04em; text-align: right; margin: 14px 0 0; color: var(--ink); }
+.explore .maplibregl-ctrl-attrib { display: none; }
+.explore .frame:fullscreen .maplibregl-ctrl-attrib, .explore .frame.maplibregl-pseudo-fullscreen .maplibregl-ctrl-attrib { display: block; }
+.explore .maplibregl-ctrl-group button svg { display: block; width: 100%; height: 100%; }
+.intro .skip { position: absolute; left: 0; top: calc((86vh + 30px) / var(--ts, 1)); transform: translateY(-50%); margin: 0; /* level with the map button on the timeline */
+  font-family: Oswald; font-size: 13px; line-height: 20px; letter-spacing: .14em; text-transform: uppercase; }
+
+.mrail { display: none; }
+
+/* ---------- narrow screens: the map stays in the top half, the story scrolls underneath ---------- */
+@media (max-width: 900px) {
+  .story { zoom: .9; }                          /* the story's text and tables, a tenth smaller on phones */
+  .explore .maplibregl-ctrl-attrib, .explore .sources { font-size: 10px; }
+  .scrolly { display: block; }
+  .rail { display: none; }
+  .mapcol { position: sticky; top: 0; height: 50vh; z-index: 2; background: var(--paper); border-left: 0; border-bottom: 1px solid var(--ink); }
+  .story { padding: 0 18px; }
+  .intro { min-height: 0; padding: 30px 0 12vh; }
+  .intro .logo { position: static; display: block; margin: 0 0 20px; }
+  .intro .skip { position: static; transform: none; margin: 14px 0 0; }
+  .intro h1 { font-size: 36px; }
+  .intro .dek { font-size: 17.8px; line-height: 26px; }
+  .step { padding: 10vh 0; }
+  .step:last-of-type { padding-bottom: 50vh; }
+  .year { font-size: 72px; }
+  .year.range { font-size: 50px; }
+  p { font-size: 17px; line-height: 27px; }
+  .explore .in { padding: 57px 12px 65px; }
+  .explore .map { aspect-ratio: 1.05; min-height: 0; }
+  .explore .maplibregl-ctrl-top-right { display: flex; align-items: flex-start; gap: 6px; top: 8px; right: 8px; } /* one row, clear of the city */
+  .explore .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 0; }
+  .explore .maplibregl-ctrl-top-right .maplibregl-ctrl-group { display: flex; }
+  .explore .maplibregl-ctrl-top-right .maplibregl-ctrl-group button + button { border-top: 0; border-left: 1px solid #ddd; }
+  .explore .maplibregl-ctrl-bottom-left .maplibregl-ctrl { margin: 0 0 4px 4px; } /* the scale bar tucked into the corner */
+  .explore .maplibregl-ctrl-attrib-inner { max-width: 66vw; }
+  .legend { left: 12px; right: 12px; top: 10px; bottom: auto; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; }
+  .legend .h { display: none; }
+  .legend i { width: 18px; height: 10px; }
+  .mapdeco { right: 10px; bottom: 36px; gap: 4px; }
+  .north { height: 90px; }
+  .mrail { display: block; position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; }
+  .mrail svg { width: 100%; height: 100%; display: block; }
+}
+
+/* narrower screens have no room for the story map's north arrow and scale bar */
+@media (max-width: 1099px) { .mapdeco { display: none; } }

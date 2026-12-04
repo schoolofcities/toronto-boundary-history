@@ -1,0 +1,9 @@
+node_modules
+.svelte-kit
+build
+.claude
+.verify
+vite.config.js.timestamp-*
+__pycache__
+data/input-data
+data/scripts
