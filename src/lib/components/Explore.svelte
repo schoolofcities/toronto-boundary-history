@@ -95,7 +95,7 @@
 		const [{ default: maplibregl }, { exploreStyle, circleImage }, areasText, limitsText, maskText] = await Promise.all([
 			import('maplibre-gl'),
 			import('$lib/explore-style.js'),
-			import('$lib/data/toronto-annexation-wgs84.geojson?raw'),
+			import('$lib/data/toronto-boundary-history-wgs84.geojson?raw'),
 			import('$lib/data/limits-wgs84.geojson?raw'),
 			import('$lib/data/mask-wgs84.geojson?raw'),
 			import('maplibre-gl/dist/maplibre-gl.css')

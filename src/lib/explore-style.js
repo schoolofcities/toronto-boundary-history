@@ -95,9 +95,13 @@ const street = (s, part, paint) => ({
 	layout: { 'line-cap': part === 'edge' ? 'butt' : 'round', 'line-join': 'round' }, paint
 });
 
+// a street's name, without the "Express" or "Collector" that OpenStreetMap ends some highways' names with
+const dropEnd = (text, end) => ['let', 's', text, ['case', ['==', ['slice', ['var', 's'], -end.length], end], ['slice', ['var', 's'], 0, -end.length], ['var', 's']]];
+const STREET_NAME = dropEnd(dropEnd(['to-string', ['get', 'name']], ' Express'), ' Collector');
+
 const streetName = (id, list, minzoom, size) => ({
 	id, type: 'symbol', source: 'osm', 'source-layer': 'street_labels', minzoom, filter: kinds(...list),
-	layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': [NAMES], 'text-size': byZoom(minzoom, size, 17, size + 3),
+	layout: { 'symbol-placement': 'line', 'text-field': STREET_NAME, 'text-font': [NAMES], 'text-size': byZoom(minzoom, size, 17, size + 3),
 		'text-transform': 'uppercase', 'text-letter-spacing': 0.08 },
 	paint: { 'text-color': INK, 'text-halo-color': PAPER, 'text-halo-width': 1.6 }
 });

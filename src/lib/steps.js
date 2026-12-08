@@ -26,13 +26,13 @@ export const STEPS = [
 		text: [
 			"<a target=\"_blank\" rel=\"noopener\" href=\"https://brockton-history.ca/\">Brockton</a> grew up along Dundas Street, just west of the city. Its heart was a 100-acre lot that James Brock received in 1812. By 1850, his widow, Lucy Brock, had it surveyed and subdivided into narrow lots along Dundas. Brockton became a village in 1880, and Toronto annexed it just four years later.",
 			"On the same day, the city annexed lands east of the Don River. Parts of these lands have been known, previously or currently, as Don Mount, Riverside, Leslieville, and Riverdale.",
-			"Together the two added more land than any year until 1909.",
+			"Together, the two added more land than any year until 1909.",
 		]
 	},
 	{
 		year: 1887,
 		text: [
-			"Rosedale had been the estate of William Botsford Jarvis, named for the wild roses that grew there. Subdivided from 1854, it became known as Toronto’s first “garden suburb.”",
+			"Rosedale had been the estate of William Botsford Jarvis, named for the wild roses that grew there. Subdivided from 1854, it is often called Toronto’s first “garden suburb.”",
 			"To the west, merchant and speculator Simeon Janes used the name <a target=\"_blank\" rel=\"noopener\" href=\"https://bloorannex.ca/about\">“Toronto Annexed”</a> for his elite residential developments. The city annexed the land and provided infrastructure (e.g. water, sewers).",
 		]
 	},
@@ -85,7 +85,7 @@ export const STEPS = [
 	{
 		year: 1907,
 		text: [
-			"A small piece just west of the 1905 Avenue Road annexation. The area mostly covers Russell Hill Road south of St. Clair Avenue, including the houses on both sides.",
+			"The City added a small piece just west of the 1905 Avenue Road annexation. The area mostly covers Russell Hill Road south of St. Clair Avenue, including the houses on both sides.",
 		]
 	},
 	{
@@ -100,7 +100,7 @@ export const STEPS = [
 		year: 1909,
 		text: [
 			"This was the city’s biggest year of growth before amalgamation. The largest piece was the City of West Toronto, which began as the village of <a target=\"_blank\" rel=\"noopener\" href=\"https://www.toronto.ca/wp-content/uploads/2025/02/8dbc-CityPlanning-West-Toronto-Junction-Historic-Context-Statement-Final-May-13-2020.pdf\">West Toronto Junction</a> in 1887 and had grown to about 12,000 people by 1909.",
-			"Wychwood and Bracondale, Midway, and Balmy Beach all came from York Township. From a <a target=\"_blank\" rel=\"noopener\" href=\"https://upload.wikimedia.org/wikipedia/commons/3/38/Plan_of_the_City_of_Toronto_1908.jpg\">1908 map</a>, much of this land was already residential, except for a large part of Midway.",
+			"Wychwood and Bracondale, Midway, and Balmy Beach all came from York Township. Based on a <a target=\"_blank\" rel=\"noopener\" href=\"https://upload.wikimedia.org/wikipedia/commons/3/38/Plan_of_the_City_of_Toronto_1908.jpg\">map from 1908</a>, it would appear that much of this land was already residential, except for a large part of Midway.",
 		]
 	},
 	{
@@ -149,7 +149,7 @@ export const STEPS = [
 		year: 1967,
 		text: [
 			"By the 1960s, the region was still growing fast, and taxes and services were uneven across Metro. A royal commission <a target=\"_blank\" rel=\"noopener\" href=\"https://archive.org/details/reportmetrotoro00onta\">recommended merging</a> its 13 members into four cities. The province settled on six instead, <a target=\"_blank\" rel=\"noopener\" href=\"https://imfg.org/uploads/361/imfg_paper_no29_online_24nov2016_final.pdf#page=7\">folding seven smaller members</a> into larger neighbours on Jan. 1, 1967.",
-			"Forest Hill and Swansea became part of the City of Toronto, in Swansea’s case <a target=\"_blank\" rel=\"noopener\" href=\"https://swanseahistoricalsociety.ca/swansea-history/\">against the wishes of many residents</a>. Forest Hill’s deal included <a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Forest_Hill,_Toronto\">doorstep garbage pickup</a>, a perk that lasted into the 1990s. The other five were merged into neighbouring suburbs, and Metro’s five suburban members became boroughs.",
+			"Forest Hill and Swansea became part of the City of Toronto, in Swansea’s case <a target=\"_blank\" rel=\"noopener\" href=\"https://swanseahistoricalsociety.ca/swansea-history/\">against the wishes of many residents</a>. Forest Hill’s deal included <a target=\"_blank\" rel=\"noopener\" href=\"https://en.wikipedia.org/wiki/Forest_Hill,_Toronto\">doorstep garbage pickup</a>, a perk that lasted for years. The other five were merged into neighbouring suburbs, and Metro’s five suburban members became boroughs.",
 		]
 	},
 	{

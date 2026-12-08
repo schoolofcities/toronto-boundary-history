@@ -88,7 +88,7 @@ export function legendFor(s) {
 	if (AREAS.some(s.new)) L.push(['new', Y === 1834 ? 'City of Toronto, 1834' : THROUGH[Y] ? `Joined the city, ${yearLabel(Y)}` : `Joined the city in ${Y}`]);
 	if (MERGED[Y]) L.push(['var(--merge)', Y === 1974 ? 'Moved from Pickering into Scarborough' : 'Merged into another member']);
 	if (Y >= 1954) L.push(['var(--metro)', 'Other members of Metro'], ['pencil', 'Boundary of Metro Toronto']);
-	L.push(['limit', 'Today’s city limits']);
+	if (Y !== 1974) L.push(['limit', 'Today’s city limits']);
 	return L;
 }
 

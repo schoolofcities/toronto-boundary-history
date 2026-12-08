@@ -28,8 +28,8 @@ The map with all 61 areas was created via joining together several different dat
 
 The boundaries from these sources were aligned to create a harmonious topology (i.e., no overlapping boundary lines).
 
-- [Download boundaries as .geojson](src/lib/data/toronto-annexation-wgs84.geojson)
-- [Download boundaries as .topojson](src/lib/data/toronto-annexation-wgs84.topojson)
+- [Download boundaries as .geojson](src/lib/data/toronto-boundary-history-wgs84.geojson)
+- [Download boundaries as .topojson](src/lib/data/toronto-boundary-history-wgs84.topojson)
 
 ### Water and land area
 

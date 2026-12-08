@@ -3,10 +3,11 @@
    muni_1954 / muni_1967, area_km2. */
 import * as d3 from 'd3';
 import * as topojson from 'topojson-client';
-import T from './data/areas.topo.json';
+import topoText from './data/toronto-boundary-history-utm17.topojson?raw';
 import X from './data/layers.json';
 
 export { X };
+const T = JSON.parse(topoText);
 export const AREAS = T.objects.areas.geometries;
 AREAS.forEach((g) => Object.assign(g, g.properties));
 

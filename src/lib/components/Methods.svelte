@@ -1,6 +1,6 @@
 <script>
-	import geojson from '$lib/data/toronto-annexation-wgs84.geojson?url';
-	import topojson from '$lib/data/toronto-annexation-wgs84.topojson?url';
+	import geojson from '$lib/data/toronto-boundary-history-wgs84.geojson?url';
+	import topojson from '$lib/data/toronto-boundary-history-wgs84.topojson?url';
 	import logo from '$lib/assets/img/sofc-uoft-logo-black.svg';
 	import { CITY_ICON, HOME_ICON } from '$lib/city-icon.js';
 
@@ -48,7 +48,7 @@
 
 		<div class="downloads">
 			{#each DOWNLOADS as d}
-				<a class="download" href={d.href} download="toronto-annexation-wgs84.{d.type}" target="_blank" rel="noopener">
+				<a class="download" href={d.href} download="toronto-boundary-history-wgs84.{d.type}" target="_blank" rel="noopener">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V15 M7 10.5 L12 15.5 L17 10.5 M5 20 H19" /></svg>
 					<span>Download boundaries as .{d.type}</span>
 				</a>
